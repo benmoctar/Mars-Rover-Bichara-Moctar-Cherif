@@ -1,4 +1,4 @@
-package fr.univ_amu.m1info;
+package fr.univ_amu.m1info.output;
 
 import fr.univ_amu.m1info.Position;
 

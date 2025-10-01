@@ -1,4 +1,4 @@
-package fr.univ_amu.m1info;
+package fr.univ_amu.m1info.input;
 
 import java.util.List;
 
