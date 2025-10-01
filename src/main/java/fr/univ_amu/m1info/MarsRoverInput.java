@@ -1,0 +1,6 @@
+package fr.univ_amu.m1info;
+
+import java.util.List;
+
+public record MarsRoverInput(GridConfiguration grid, List<RoverConfiguration> rovers) { }
+
