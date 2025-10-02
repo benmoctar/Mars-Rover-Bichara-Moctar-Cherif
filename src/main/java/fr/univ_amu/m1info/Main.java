@@ -1,18 +1,37 @@
 package fr.univ_amu.m1info;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import fr.univ_amu.m1info.io.YamlIO;
+import fr.univ_amu.m1info.input.MarsRoverInput;
+import fr.univ_amu.m1info.output.MarsRoverOutput;
+import fr.univ_amu.m1info.simulator.Simulator;
+
+import java.io.File;
+
 public class Main {
-
     public static void main(String[] args) {
-      //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        YamlIO yaml = new YamlIO();
+        try {
+            // 1) Lire l'entrée
+            MarsRoverInput input = yaml.readInput(args);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+            // 2) Exécuter la simulation (métier)
+            Simulator simulator = new Simulator();
+            MarsRoverOutput output = simulator.run(input);
+
+            // 3) Écrire la sortie
+            File out = new File("output.yml");
+            // 2eme Option  : sortie dans le dossier build/
+            //File out = new File("build/output.yml");
+
+            yaml.writeOutput(out, output);
+
+            System.out.println("✅ Simulation terminée. Résultat: " + out.getAbsolutePath());
+        } catch (Exception e) {
+            System.err.println("❌ Échec d'exécution: " + e.getMessage());
+            e.printStackTrace();
+            // pas de System.exit(...) → pratique pendant le dev
         }
     }
 }
+
+
