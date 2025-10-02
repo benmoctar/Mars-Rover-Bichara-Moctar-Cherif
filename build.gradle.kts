@@ -11,7 +11,7 @@ repositories {
 }
 
 java {
-    // Optionnel mais recommandé si tu compiles/roules en Java 21
+
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
     }
@@ -23,6 +23,8 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    testImplementation("org.assertj:assertj-core:3.27.3")
 }
 
 tasks.test {
@@ -30,6 +32,6 @@ tasks.test {
 }
 
 application {
-    // Pointe sur ta classe avec public static void main(String[] args)
+
     mainClass.set("fr.univ_amu.m1info.Main")
 }
