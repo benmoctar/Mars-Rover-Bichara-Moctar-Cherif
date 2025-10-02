@@ -28,6 +28,8 @@ tests:
   stage: test
   script:
     - ./gradlew test jacocoTestReport
+
+  coverage: '/ - Instruction Coverage: ([0-9.]+)%/'
   artifacts:
     when: always
     reports:
