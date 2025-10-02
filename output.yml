@@ -5,6 +5,7 @@ finalRoverStates:
     coordinates:
       x: 1
       "y": 3
+    orientation: NORTH
 - isDestroyed: true
   position:
     coordinates:
