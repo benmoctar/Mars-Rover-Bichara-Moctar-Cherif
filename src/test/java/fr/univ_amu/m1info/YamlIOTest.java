@@ -54,7 +54,7 @@ class YamlIOTest {
 
         String text = Files.readString(tmp);
 
-        // Accepte avec OU sans guillemets selon la config MINIMIZE_QUOTES
+       
         assertThat(text).containsPattern("percentageExplored:\\s*\"?28 %\"?");
         assertThat(text).containsPattern("orientation:\\s*\"?NORTH\"?");
 

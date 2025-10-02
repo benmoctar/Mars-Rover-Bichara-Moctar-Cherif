@@ -46,3 +46,21 @@ xdg-open build/reports/jacoco/test/html/index.html
 
 ## Documentation utilisé 
 Documentation Java SE, supports de cours, “Design Patterns” (GoF), documentation Jackson YAML, JUnit 5 et AssertJ.
+
+## Ressources
+
+Gradle
+  - Guide utilisateur (Getting Started) : https://docs.gradle.org/current/userguide/userguide.html
+  - DSL Kotlin (référence) : https://docs.gradle.org/current/kotlin-dsl/
+
+JaCoCo & Gradle
+  - Plugin Gradle JaCoCo : https://docs.gradle.org/current/userguide/jacoco_plugin.html
+  - JaCoCo (site officiel) : https://www.jacoco.org/jacoco/
+  - FAQ / Concepts JaCoCo : https://www.jacoco.org/jacoco/trunk/doc/
+
+JUnit 5
+  - User Guide : https://junit.org/junit5/docs/current/user-guide/
+  - API JUnit Jupiter : https://junit.org/junit5/docs/current/api/
+
+AssertJ
+  - Guide & API : https://assertj.github.io/doc/
