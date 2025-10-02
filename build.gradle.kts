@@ -1,6 +1,7 @@
 plugins {
     id("java")
     id("application")
+    id("jacoco")
 }
 
 group = "fr.univ_amu.m1info"
@@ -26,7 +27,19 @@ dependencies {
 
     testImplementation("org.assertj:assertj-core:3.27.3")
 }
+tasks.named<Test>("test") {
+    useJUnitPlatform()
+    finalizedBy("jacocoTestReport") // génère le rapport après les tests
+}
 
+tasks.named<JacocoReport>("jacocoTestReport") {
+    dependsOn("test")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
+}
 tasks.test {
     useJUnitPlatform()
 }
